@@ -1,0 +1,39 @@
+/* ===== Tambahkan blok ini di paling bawah src/app/globals.css ===== */
+
+@theme {
+  --color-hk-950: #06143a;
+  --color-hk-900: #0a1f56;
+  --color-hk-800: #0f2d7a;
+  --color-hk-600: #1b4fd8;
+  --color-hk-300: #a9bde8;
+  --color-hk-100: #eaf1ff;
+  --color-volt: #d6f23a;
+  --color-hk-red: #e5262d;
+  --font-heading: var(--font-exo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Garis diagonal ala livery balap, memudar ke bawah */
+.racing-stripes {
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(27, 79, 216, 0.32) 0 38px,
+    transparent 38px 96px
+  );
+  mask-image: linear-gradient(to bottom, black 35%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
