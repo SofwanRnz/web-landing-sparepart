@@ -131,53 +131,93 @@ export default function LandingPage() {
         </section>
 
         {/* Isi paket */}
-        <section id="paket" className="space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <h2 className="font-heading text-3xl font-extrabold italic tracking-tight text-white">
-              Isi paket
-            </h2>
-            <p className="text-hk-300">
-              Tiga komponen CVT yang bekerja bersama. Ini fungsi masing-masing.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {isiPaket.map((p, idx) => (
-              <AnimatedCard key={p.nama} delay={idx * 0.1}>
-                <GlowCard>
-                  <Card className="h-full gap-0 overflow-hidden border border-hk-600 bg-hk-800/60 p-0 text-hk-100 ring-0 transition-colors hover:border-volt/50">
-                    <Image
-                      src={p.gambar}
-                      alt={`${p.nama} HK Racing`}
-                      width={360}
-                      height={360}
-                      className="h-64 w-full object-cover"
-                      style={{ objectPosition: p.posisi }}
-                    />
-                    <CardHeader className="pt-5">
-                      <CardTitle className="font-heading text-xl font-bold italic">
-                        {p.nama}
-                      </CardTitle>
-                      <CardDescription className="text-sm leading-relaxed text-hk-300">
-                        {p.fungsi}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex flex-wrap gap-1.5 pb-5 pt-3">
-                      {p.chip.map((c) => (
-                        <Badge
-                          key={c}
-                          variant="outline"
-                          className="border-hk-600 text-xs text-hk-100"
-                        >
-                          {c}
-                        </Badge>
-                      ))}
-                    </CardContent>
-                  </Card>
-                </GlowCard>
-              </AnimatedCard>
-            ))}
-          </div>
-        </section>
+        
+{/* Isi paket */}
+<section id="paket" className="space-y-8">
+  <div className="max-w-2xl space-y-2">
+    <h2 className="font-heading text-3xl font-extrabold italic tracking-tight text-white">
+      Isi paket
+    </h2>
+    <p className="text-hk-300">
+      Tiga komponen CVT yang bekerja bersama. Ini fungsi masing-masing.
+    </p>
+  </div>
+
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+    {isiPaket.map((p, idx) => {
+      const harga = [
+        "Rp 85.000",
+        "Rp 45.000",
+        "Rp 35.000",
+      ][idx];
+
+      return (
+        <AnimatedCard key={p.nama} delay={idx * 0.1}>
+          <GlowCard>
+            <Card className="h-full gap-0 overflow-hidden border border-hk-600 bg-hk-800/60 p-0 text-hk-100 ring-0 transition-colors hover:border-volt/50">
+
+              <Image
+                src={p.gambar}
+                alt={`${p.nama} HK Racing`}
+                width={360}
+                height={360}
+                className="h-64 w-full object-cover"
+                style={{ objectPosition: p.posisi }}
+              />
+
+              <CardHeader className="pt-5">
+                <CardTitle className="font-heading text-xl font-bold italic">
+                  {p.nama}
+                </CardTitle>
+
+                <CardDescription className="text-sm leading-relaxed text-hk-300">
+                  {p.fungsi}
+                </CardDescription>
+              </CardHeader>
+
+              <CardContent className="flex flex-wrap gap-1.5 pb-4 pt-3">
+                {p.chip.map((c) => (
+                  <Badge
+                    key={c}
+                    variant="outline"
+                    className="border-hk-600 text-xs text-hk-100"
+                  >
+                    {c}
+                  </Badge>
+                ))}
+              </CardContent>
+
+              {/* Harga Produk */}
+              <div className="mx-5 mb-5 border-t border-hk-600/60 pt-4">
+                <p className="text-sm text-hk-300">
+                  Harga produk
+                </p>
+
+                <p className="mt-1 text-2xl font-extrabold text-volt">
+                  {harga}
+                </p>
+
+                <LinkButton
+                  href={waLink(
+                    `Halo, saya mau pesan ${p.nama} HK Racing dengan harga ${harga}. Apakah stok tersedia?`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 w-full bg-volt font-semibold text-hk-950 hover:bg-volt/90"
+                >
+                  <MessageCircle className="size-4" />
+                  Pesan sekarang
+                </LinkButton>
+              </div>
+
+            </Card>
+          </GlowCard>
+        </AnimatedCard>
+      );
+    })}
+  </div>
+</section>
+
 
         {/* Keunggulan */}
         <section className="space-y-2">
